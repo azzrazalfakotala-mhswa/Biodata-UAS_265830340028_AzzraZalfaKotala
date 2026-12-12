@@ -285,3 +285,31 @@ td + td { overflow-wrap: anywhere; }               /* email / alamat panjang bol
     .tabel-riwayat th { white-space: normal; }
     .tabel-riwayat td, .tabel-riwayat th { padding: 6px 5px; font-size: .78rem; }
 }
+
+/* =====================================================================
+   PERBAIKAN HP: tabel label + isi tetap berdampingan, menu atas ringkas
+   (ditambahkan di PALING BAWAH extras.css, jadi menimpa aturan lama di style.css)
+   ===================================================================== */
+
+/* A. Tabel data (Pribadi, Kontak, Keluarga, Organisasi, dst.):
+      di HP, label di kiri dan isi di kanan, tidak lagi menumpuk ke bawah */
+@media (max-width: 480px) {
+    section > table { table-layout: fixed; width: 100%; }
+    section > table td { display: table-cell; width: auto !important; padding: 6px 4px; overflow-wrap: anywhere; }
+    section > table td:first-child { width: 40% !important; }
+    .tabel-riwayat td, .tabel-riwayat th { display: table-cell; }
+}
+
+/* B. Menu navigasi atas: satu baris yang bisa digeser, tidak memakan 3 baris layar HP */
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+        gap: 4px; padding: 6px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: none; white-space: nowrap; padding: 5px 11px; font-size: .88rem; }
+}
+
+/* C. Saat menu diklik, judul kartu tidak tertutup menu yang menempel di atas */
+html { scroll-padding-top: 56px; }
+section { scroll-margin-top: 56px; }
