@@ -1,0 +1,315 @@
+/* =====================================================================
+   TAMBAHAN DEKORASI (file terpisah — style.css asli tidak diubah)
+   ===================================================================== */
+:root {
+    --ungu-soft: #ffd3e4;
+    --ungu-garis: #c24040;
+    --pink-band: linear-gradient(90deg, #ffe9f1, #ffd3e4 50%, #ffe9f1);
+}
+body.gelap {
+    --ungu-soft: #2d2640;
+    --ungu-garis: #443a63;
+    --pink-band: linear-gradient(90deg, rgba(255,143,179,.14), rgba(255,143,179,.30) 50%, rgba(255,143,179,.14));
+}
+
+/* ---------- gambar karakter (SVG) ---------- */
+.kar { display: block; width: 80px; height: 80px; flex: none; }
+.kar svg { width: 100%; height: 100%; display: block; }
+.kelip { animation: kelip 2.6s ease-in-out infinite; }
+@keyframes kelip {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .55; transform: scale(.88); }
+}
+
+/* ---------- kolom dekorasi samping ---------- */
+.deko-kolom {
+    display: flex; flex-direction: column; justify-content: space-around;
+    align-items: center; gap: 10px; flex: none; width: 90px;
+}
+.deko-kolom.kecil { width: 56px; }
+.deko-kolom.kecil .kar { width: 42px; height: 42px; }
+.baris-deko { display: flex; gap: 14px; align-items: stretch; }
+.baris-deko > table { flex: 1; min-width: 0; width: auto; }
+.baris-deko.tengah { justify-content: center; align-items: center; }
+.baris-deko .timeline { margin: 20px 0; flex: 0 1 500px; min-width: 0; }
+
+/* ---------- HEADER: bintang jatuh (kiri) + tabel mini (kanan) ---------- */
+header { position: relative; overflow: hidden; }
+header > *:not(.bintang-header):not(.mini-biodata) { position: relative; z-index: 2; }
+
+.bintang-header {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden; pointer-events: none; z-index: 1;
+}
+.bj {
+    position: absolute; top: -10px; left: var(--x);
+    width: 90px; height: 3px; border-radius: 3px;
+    background: linear-gradient(to left, rgba(255,255,255,0), #fff);
+    opacity: 0;
+    animation: jatuh var(--d) linear var(--t) infinite;
+}
+.bj::before {
+    content: ""; position: absolute; left: -8px; top: -8px;
+    width: 19px; height: 19px; background: #fff;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+@keyframes jatuh {
+    0%   { opacity: 0; transform: translate(0,0) rotate(-45deg); }
+    10%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-230px, 230px) rotate(-45deg); }
+}
+.kerlip-bg {
+    position: absolute; width: 8px; height: 8px; left: var(--x); top: var(--y);
+    background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: kelip 2.2s ease-in-out var(--t) infinite;
+}
+
+.mini-biodata {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    width: 270px; z-index: 2; padding: 8px 12px; border-radius: 14px;
+    background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.7);
+    backdrop-filter: blur(3px); color: #fff; font-size: .78rem; line-height: 1.35;
+}
+.mini-biodata table { width: 100%; }
+.mini-biodata caption { font-weight: 700; padding-bottom: 3px; letter-spacing: .5px; }
+.mini-biodata td { padding: 1px 4px; vertical-align: top; }
+.mini-biodata td:first-child { opacity: .85; white-space: nowrap; width: 1%; }
+
+@media (max-width: 1100px) {
+    .mini-biodata { position: static; transform: none; margin: 14px auto 0; width: min(300px, 90%); }
+}
+@media (max-width: 480px) {
+    .mini-biodata td { display: table-cell; width: auto !important; }
+    .mini-biodata td:first-child { width: 1% !important; }
+}
+
+/* ---------- JUDUL TIAP KARTU: pita pink soft + ikon kiri/kanan ---------- */
+section h2 {
+    display: flex; align-items: center; justify-content: space-between;
+    text-align: center; gap: 10px;
+    background: var(--pink-band);
+    margin: -20px -20px 16px; padding: 12px 18px 10px;
+    border-radius: 14px 14px 0 0;
+}
+section h2::before, section h2::after {
+    content: ""; flex: none; width: 46px; height: 46px;
+}
+section h2::before { background: var(--ikon-kiri) center / contain no-repeat; }
+section h2::after  { background: var(--ikon-kanan) center / contain no-repeat; }
+#pribadi h2 { margin-top: 18px; border-radius: 0; }
+
+/* ---------- PANEL DETAIL TIMELINE: ungu soft ---------- */
+.tl-panel { background: var(--ungu-soft); border-radius: 10px; margin-top: 6px; }
+.timeline > li.buka .tl-panel { padding: 12px 8px; border: 1px solid var(--ungu-garis); }
+.tl-panel > ul { margin: 0; padding-left: 22px;  }
+
+/* ---------- FOTO PRIBADI: karakter kiri & kanan ---------- */
+#pribadi { position: relative; }
+.pribadi-deko {
+    position: absolute; top: 24px; height: 250px; width: 120px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+}
+.pribadi-deko.kiri  { left: 6%; }
+.pribadi-deko.kanan { right: 6%; }
+.pribadi-deko .kar { width: 110px; height: 110px; }
+
+/* ---------- KEAHLIAN: semua di tengah, Soft Skill (pil pencarian) di atas Hard Skill ---------- */
+.keahlian-layout { display: block; max-width: 680px; margin: 0 auto; }
+.keahlian-layout h3 { margin: 22px 0 10px; text-align: center; }
+.keahlian-layout .kol-tengah > h3:first-child { margin-top: 0; }
+
+/* Soft skill: pil bulat kecil, lebarnya mengikuti panjang kata, berjajar menyamping */
+.soft-pil {
+    list-style: none; padding: 0; margin: 0 0 8px;
+    display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+.soft-pil li {
+    display: inline-block; width: auto; white-space: nowrap;
+    padding: 6px 16px;
+    background: var(--bg); border: 2px solid var(--utama); border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(194, 64, 64, .15);
+}
+.skill-item { text-align: center; }
+
+/* ---------- TOMBOL BUKA/TUTUP SEMUA (timeline) ---------- */
+.tl-aksi { display: flex; justify-content: center; gap: 10px; margin: 6px 0 12px; }
+.tl-aksi button {
+    padding: 6px 16px; border-radius: 20px; cursor: pointer; font: inherit; font-size: .9rem;
+    border: 1px solid var(--utama); background: transparent; color: var(--utama); transition: background .2s, color .2s;
+}
+.tl-aksi button:hover { background: var(--utama); color: #fff; }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 768px) {
+    .deko-sel { justify-content: center; }
+}
+@media (max-width: 600px) {
+    .pribadi-deko, .baris-deko > .deko-kolom { display: none; }
+    section h2::before, section h2::after { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bj, .kerlip-bg, .kelip { animation: none; }
+}
+
+/* ---------- isi ruang kosong di bawah kartu yang pendek ---------- */
+section.isi-kolom { display: flex; flex-direction: column; }
+.deko-bawah {
+    flex: 1; display: flex; flex-wrap: wrap; justify-content: space-around;
+    align-content: space-around; gap: 10px; margin-top: 12px;
+}
+.deko-bawah .kar { width: 56px; height: 56px; }
+
+
+/* =====================================================================
+   KALENDER MINI CEK UMUR (BARU)
+   ===================================================================== */
+.umur-wrap { position: relative; display: inline-block; vertical-align: baseline; margin-left: 6px; }
+.btn-kalender {
+    padding: 2px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem;
+    border: 1.5px solid var(--utama); background: transparent; color: var(--utama-gelap);
+    transition: background .2s, color .2s;
+}
+.btn-kalender:hover, .btn-kalender[aria-expanded="true"] { background: var(--utama); color: #fff; }
+
+.kalender-mini {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 20;
+    width: 290px; max-width: 86vw; padding: 12px;
+    background: var(--kartu); color: var(--teks);
+    border: 1.5px solid var(--utama); border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+    font-size: .85rem; line-height: 1.4;
+}
+.kalender-mini[hidden] { display: none; }
+
+.kal-kepala { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.kal-kepala button {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--garis);
+    background: var(--bg); color: var(--utama-gelap); cursor: pointer; font-size: 1rem; line-height: 1;
+}
+.kal-kepala button:hover { background: var(--utama); color: #fff; }
+.kal-kepala select {
+    flex: 1; min-width: 0; padding: 3px 4px; border: 1px solid var(--garis); border-radius: 8px;
+    background: var(--bg); color: var(--teks); font: inherit; font-size: .85rem; cursor: pointer;
+}
+.kal-kepala select:last-of-type { flex: 0 0 68px; }
+
+.kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.kal-grid > span { padding: 4px 0; }
+.kal-hari > span { font-size: .72rem; opacity: .7; padding: 2px 0; }
+.kal-grid > button {
+    padding: 5px 0; border: none; border-radius: 50%; background: transparent; color: inherit;
+    font: inherit; cursor: pointer;
+}
+.kal-grid > button:hover { background: var(--garis); }
+.kal-grid > .lahir { background: var(--utama); color: #fff; font-weight: 700; }
+.kal-grid > .hari-ini { outline: 2px dashed var(--utama); outline-offset: -2px; }
+.kal-grid > .terpilih { box-shadow: 0 0 0 2px var(--utama-gelap) inset; font-weight: 700; }
+.kal-grid > .terpilih:not(.lahir) { background: var(--garis); }
+
+.kal-legenda { display: flex; gap: 10px; justify-content: center; margin: 8px 0 6px; font-size: .72rem; opacity: .8; }
+.kal-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 3px; }
+.kal-legenda .titik-lahir { background: var(--utama); }
+.kal-legenda .titik-hari { border: 2px dashed var(--utama); }
+.kal-legenda .titik-pilih { border: 2px solid var(--utama-gelap); }
+
+.kal-info { border-top: 1px solid var(--garis); padding-top: 8px; }
+.kal-tombol {
+    margin-top: 6px; padding: 3px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .8rem;
+    border: 1px solid var(--utama); background: transparent; color: var(--utama-gelap);
+}
+.kal-tombol:hover { background: var(--utama); color: #fff; }
+.btn-kalender:focus-visible, .kal-kepala button:focus-visible, .kal-kepala select:focus-visible, .kal-grid > button:focus-visible, .kal-tombol:focus-visible { outline: 2px solid var(--utama-gelap); outline-offset: 2px; }
+
+/* catatan kecil di samping umur: "(pada 14 Maret 2056)" saat kalender memilih tanggal lain */
+.umur-catatan { font-size: .8rem; opacity: .75; }
+
+/* =====================================================================
+   VERSI RESPONSIF — perbaikan tampilan HP / tablet / laptop / komputer
+   (tempel di PALING BAWAH extras.css)
+   ===================================================================== */
+
+/* 1. Cegah kartu/tabel melebar melebihi layar (penyebab geser samping di HP) */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; }
+.container > *, section { min-width: 0; }
+td + td { overflow-wrap: anywhere; }               /* email / alamat panjang boleh turun baris */
+/* tabel riwayat pendidikan: jangan dipecah per huruf; kalau sempit, tabel digeser ke samping di dalam kotaknya */
+.tabel-riwayat { min-width: 440px; }
+.tabel-riwayat th, .tabel-riwayat td { overflow-wrap: normal; word-break: normal; }
+.tabel-riwayat th { white-space: nowrap; }
+.scroll-x { -webkit-overflow-scrolling: touch; }
+.mini-biodata td { overflow-wrap: anywhere; }
+.scroll-x { max-width: 100%; }
+
+/* 2. Kotak mini "Kenalan Singkat" */
+.mini-biodata { max-width: calc(100% - 24px); }
+.mini-biodata table { table-layout: auto; }
+
+/* 3. Kalender mini: di layar kecil melebar mengikuti baris umur, tidak keluar kotak */
+@media (max-width: 700px) {
+    #pribadi td { position: relative; }
+    .umur-wrap { position: static; display: inline-block; }
+    .kalender-mini { left: 0; right: 0; width: auto; max-width: none; }
+}
+
+/* 4. Tablet kecil & HP besar */
+@media (max-width: 768px) {
+    header { padding-left: 12px; padding-right: 12px; }
+    .keahlian-layout { max-width: 100%; }
+}
+
+/* 5. HP: padding kartu di style.css = 14px, jadi pita judul ikut 14px */
+@media (max-width: 480px) {
+    section h2 { margin: -14px -14px 14px; padding: 10px 12px 8px; font-size: 1.15rem; gap: 6px; }
+    #pribadi h2 { margin-top: 16px; }
+    section h2::before, section h2::after { width: 30px; height: 30px; }
+    .mini-biodata { font-size: .74rem; padding: 8px 10px; }
+    .tl-panel { padding-left: 4px; padding-right: 4px; }
+    .soft-pil li { padding: 5px 12px; white-space: normal; }
+    .btn-kalender { font-size: .8rem; margin-top: 4px; }
+    .kal-grid > button { font-size: .8rem; }
+}
+
+/* 6. HP sangat kecil (≤ 360px) */
+@media (max-width: 360px) {
+    header h1 { font-size: 1.3rem; }
+    section h2 { font-size: 1.05rem; }
+    section h2::before, section h2::after { width: 24px; height: 24px; }
+    .kalender-mini { padding: 8px; font-size: .8rem; }
+}
+
+/* 8. HP: tabel riwayat dipadatkan supaya muat di layar tanpa digeser (kata tetap utuh, tidak dipecah per huruf) */
+@media (max-width: 480px) {
+    .tabel-riwayat { min-width: 0; }
+    .tabel-riwayat th { white-space: normal; }
+    .tabel-riwayat td, .tabel-riwayat th { padding: 6px 5px; font-size: .78rem; }
+}
+
+/* =====================================================================
+   PERBAIKAN HP: tabel label + isi tetap berdampingan, menu atas ringkas
+   (ditambahkan di PALING BAWAH extras.css, jadi menimpa aturan lama di style.css)
+   ===================================================================== */
+
+/* A. Tabel data (Pribadi, Kontak, Keluarga, Organisasi, dst.):
+      di HP, label di kiri dan isi di kanan, tidak lagi menumpuk ke bawah */
+@media (max-width: 480px) {
+    section > table { table-layout: fixed; width: 100%; }
+    section > table td { display: table-cell; width: auto !important; padding: 6px 4px; overflow-wrap: anywhere; }
+    section > table td:first-child { width: 40% !important; }
+    .tabel-riwayat td, .tabel-riwayat th { display: table-cell; }
+}
+
+/* B. Menu navigasi atas: satu baris yang bisa digeser, tidak memakan 3 baris layar HP */
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+        gap: 4px; padding: 6px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: none; white-space: nowrap; padding: 5px 11px; font-size: .88rem; }
+}
+
+/* C. Saat menu diklik, judul kartu tidak tertutup menu yang menempel di atas */
+html { scroll-padding-top: 56px; }
+section { scroll-margin-top: 56px; }
